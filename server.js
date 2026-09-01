@@ -1,7 +1,9 @@
 const express = require('express')
 const cors = require('cors');
-
+const db = require('./db')
+const port = 3333
 const app = express()
+
 
 app.use(cors({
     origin: ['http://localhost:5500', 'http://127.0.0.1:5500']
@@ -25,9 +27,32 @@ const alunos = [
       "idade": 18
   }
 ]
-
+// 
 app.get("/alunos", (req, res) => {
-    res.send("Acessando dados da API")
+    try {
+        const [rows] = await db.query("SELECT id, nome, senha FROM alunos")
+
+        res.json(rows)
+
+    } catch (error) {
+        console.error(error)
+
+        res.status(500).json({
+            error: "Erro ao buscar alunos"
+    })
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 })
 
 app.post('/alunos', (req, res) => {
